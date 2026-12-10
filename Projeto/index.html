@@ -181,7 +181,16 @@
         const itensMenu = document.querySelectorAll('nav a');
         itensMenu.forEach(function (item) {
             item.addEventListener('click', function (evento) {
-                // Implemente aqui a rolagem suave até a seção do item clicado.
+                evento.preventDefault();
+                const idSecao = item.getAttribute('href');
+                const secaoDestino = document.querySelector(idSecao);
+
+                if (secaoDestino) {
+                    secaoDestino.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    })
+                }
             });
         });
     </script>
